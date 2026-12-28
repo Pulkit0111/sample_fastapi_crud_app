@@ -1,7 +1,17 @@
 from fastapi import FastAPI
 from models import StudentCreate, Student, StudentUpdate
+from database import read_students, write_students
 
 app = FastAPI(title="Student Management System")
+
+# Helper functions
+def generate_id(students: list[dict]) -> int:
+    biggest_id = 0
+    for student in students:
+        if student["id"] > biggest_id:
+            biggest_id = student["id"]
+        
+    return biggest_id + 1
 
 # This is just a home endpoint to see if server is running fine.
 @app.get("/")
@@ -13,7 +23,12 @@ def get_home():
 #c --> Create --> Sending the data ti the server --> POST -> Writing in the dB
 @app.post("/students")
 def create_student(new_student: StudentCreate) -> Student:
-    pass
+    students = read_students()
+    student = new_student.model_dump()
+    student["id"] = generate_id(students)
+    students.append(student)
+    write_students(students)
+    return student
 
 #R --> Read --> Getting data from the server --> GET -> Reading from the DB
 @app.get("/students")

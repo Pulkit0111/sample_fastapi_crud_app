@@ -1,0 +1,9 @@
+[
+    {
+        "name": "Riya",
+        "age": 23,
+        "course": "Python",
+        "is_active": true,
+        "id": 1
+    }
+]

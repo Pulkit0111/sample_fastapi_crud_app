@@ -4,7 +4,12 @@ import os
 DB_FILE = "db.json"
 
 def read_students() -> list[dict]:
-    pass
+    if not os.path.exists(DB_FILE):
+        return []
+    
+    with open(DB_FILE, "r", encoding = "utf-8") as file:
+        return json.load(file)
 
 def write_students(students: list[dict]) -> None:
-    pass
+    with open(DB_FILE, "w", encoding = "utf-8") as file:
+        json.dump(students, file, indent=4)
